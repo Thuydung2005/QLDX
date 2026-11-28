@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đặt vé xe Sao Nghệ</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="../style/cu_booking.css" />
+  <link rel="stylesheet" href="../style/toast.css" />
+</head>
+
+<body>
+  <div class="progress-bar">
+    <button onclick="location.href='home.html'" class="btn-back-home-simple" title="Quay về trang chủ">
+      <i class="fas fa-arrow-left"></i>
+    </button>
+    <div class="step active"><span>1</span> Chọn chuyến</div>
+    <div class="step"><span>2</span> Chọn ghế</div>
+    <div class="step"><span>3</span> Thông tin</div>
+    <div class="step"><span>4</span> Thanh toán</div>
+    <div class="step"><span>5</span> Xác nhận</div>
+  </div>
+
+  <div class="container">
+    <!-- Bước 1: Danh sách chuyến -->
+    <section id="step1" class="step-content active">
+      <h2>Kết quả tìm kiếm</h2>
+      <div id="tripList"></div>
+    </section>
+
+    <!-- Bước 2: Chọn ghế -->
+    <section id="step2" class="step-content">
+      <h2 style="text-align:center;margin-bottom:30px;color:#111;">Chọn ghế ngồi</h2>
+
+      <!-- THANH THÔNG TIN CHUYẾN XE + VÉ ĐANG CHỌN - FULL WIDTH, KHÔNG BO VIỀN -->
+      <div class="top-info-full">
+        <div class="info-section trip-info">
+          <h3><i class="fas fa-bus"></i> Chuyến xe đã chọn</h3>
+          <p id="selectedTripInfo" class="trip-text">Chưa chọn chuyến</p>
+          <div class="price-per-seat">
+            Giá vé mỗi ghế: <strong id="tripPriceDisplay">0 đ</strong>
+          </div>
+        </div>
+
+        <div class="info-section booking-summary">
+          <h3><i class="fas fa-ticket-alt"></i> Vé đang chọn</h3>
+          <div class="summary-row">
+            <span>Ghế đã chọn:</span>
+            <strong id="selectedSeatsList">Chưa chọn ghế nào</strong>
+          </div>
+          <div class="summary-row total">
+            <span>Tổng tiền:</span>
+            <strong id="totalPrice">0 đ</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHÚ THÍCH GHẾ - DÒNG RIÊNG PHÍA DƯỚI THANH THÔNG TIN -->
+      <div class="seat-legend-below">
+        <div class="seat-legend-item">
+          <div class="seat-sample booked-sample">A3</div>
+          <span>Đã đặt</span>
+        </div>
+        <div class="seat-legend-item">
+          <div class="seat-sample available-sample">A1</div>
+          <span>Ghế trống</span>
+        </div>
+        <div class="seat-legend-item">
+          <div class="seat-sample selected-sample">A2</div>
+          <span>Đang chọn</span>
+          <div class="seat-legend-item">
+            <div class="seat-sample hidden-sample"><i class="fas fa-eye-slash"></i></div>
+            <span>Ghế ẩn</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SƠ ĐỒ GHẾ XE -->
+      <div class="seat-map"></div>
+
+      <!-- Nút điều hướng -->
+      <div class="navigation-buttons">
+        <button type="button" class="btn-back">← Quay lại</button>
+        <button class="btn-next" id="toStep3">Tiếp tục →</button>
+      </div>
+    </section>
+
+    <!-- Bước 3: Thông tin khách hàng -->
+    <section id="step3" class="step-content">
+      <div class="customer-info-layout">
+        <aside class="info-sidebar-step3">
+          <div id="holdTimerContainer" class="hold-timer" style="display: none;">
+            <i class="fas fa-clock"></i> Thời gian giữ vé: <span id="holdTimer">05:00</span>
+          </div>
+
+          <div class="info-card trip-details">
+            <h3><i class="fas fa-bus"></i> Chuyến xe đã chọn</h3>
+            <p id="selectedTripInfoStep3" class="trip-text">-</p>
+            <div class="price-per-seat">
+              Giá vé mỗi ghế:
+              <strong id="tripPriceDisplayStep3">0 đ</strong>
+            </div>
+          </div>
+
+          <div class="info-card selected-seats-detail">
+            <h3><i class="fas fa-ticket-alt"></i> Vé đang chọn</h3>
+            <span class="label">Ghế đã chọn:</span>
+            <div id="selectedSeatsListStep3" class="seats-list">Chưa chọn</div>
+            <div class="total-price">
+              <span class="label">Tổng tiền:</span>
+              <strong id="totalPriceStep3">0 đ</strong>
+            </div>
+          </div>
+        </aside>
+
+        <div class="customer-form-container">
+          <h2>Thông tin hành khách</h2>
+          <form id="customerForm">
+            <div class="form-group">
+              <label>Họ tên khách hàng <span class="required">*</span></label>
+              <input type="text" placeholder="Nhập họ và tên" required />
+            </div>
+            <div class="form-group">
+              <label>Số điện thoại <span class="required">*</span></label>
+              <input type="tel" placeholder="Nhập số điện thoại" required />
+            </div>
+            <div class="form-group">
+              <label>Email (Không bắt buộc)</label>
+              <input type="email" placeholder="Nhập địa chỉ email" />
+            </div>
+            <div class="form-group">
+              <label>Điểm đón</label>
+              <input type="text" placeholder="Ví dụ: Bến xe Vinh, Cổng chính..." />
+            </div>
+            <div class="form-group">
+              <label>Điểm trả</label>
+              <input type="text" placeholder="Ví dụ: Bến xe Nước Ngầm, Cầu Giấy..." />
+            </div>
+
+            <div class="navigation-buttons">
+              <button type="button" class="btn-back">← Quay lại</button>
+              <button type="submit" class="btn-next">Tiếp tục →</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bước 4: Thanh toán -->
+    <section id="step4" class="step-content">
+      <div class="payment-layout">
+        <aside class="payment-summary-sidebar">
+          <div class="summary-card">
+            <h3><i class="fas fa-info-circle"></i> Tóm tắt đơn hàng</h3>
+            <div class="trip-preview">
+              <p id="tripInfoStep4" class="info-text-large">-</p>
+            </div>
+
+            <div class="order-details">
+              <div class="info-row">
+                <span>Số ghế:</span>
+                <strong id="seatsStep4">-</strong>
+              </div>
+              <div class="info-row">
+                <span>Giá vé:</span>
+                <strong id="tripPriceDisplayStep4">0 đ</strong>
+              </div>
+              <div class="info-row highlight">
+                <span>Hành khách:</span>
+                <strong id="customerNameStep4">-</strong>
+              </div>
+              <div class="info-row">
+                <span>Số điện thoại:</span>
+                <strong id="customerPhoneStep4">-</strong>
+              </div>
+              <div class="info-row">
+                <span>Email:</span>
+                <strong id="customerEmailStep4">-</strong>
+              </div>
+              <div class="info-row">
+                <span>Điểm đón:</span>
+                <strong id="pickupStep4">-</strong>
+              </div>
+              <div class="info-row">
+                <span>Điểm trả:</span>
+                <strong id="dropoffStep4">-</strong>
+              </div>
+              <div class="info-row total">
+                <span>TỔNG TIỀN:</span>
+                <strong id="totalPriceStep4">0 đ</strong>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <div class="payment-methods-container">
+          <h2>Xác nhận và thanh toán</h2>
+          <h3>Chọn phương thức thanh toán</h3>
+
+          <div class="payment-options">
+            <label class="payment-option">
+              <input type="radio" name="payment" value="momo" checked>
+              <i class="fas fa-mobile-alt" style="color:#D82D8B;font-size:32px;"></i>
+              <div class="payment-label">
+                <strong>Ví MoMo</strong>
+                <p>Thanh toán nhanh qua QR MoMo</p>
+              </div>
+            </label>
+
+            <label class="payment-option">
+              <input type="radio" name="payment" value="bank">
+              <i class="fas fa-university" style="color:#3498db;font-size:32px;"></i>
+              <div class="payment-label">
+                <strong>Chuyển khoản ngân hàng</strong>
+                <p>Chuyển qua Vietcombank, Techcombank...</p>
+              </div>
+            </label>
+
+            <label class="payment-option">
+              <input type="radio" name="payment" value="cash">
+              <i class="fas fa-money-bill-wave" style="color:#27ae60;font-size:32px;"></i>
+              <div class="payment-label">
+                <strong>Thanh toán khi lên xe</strong>
+                <p>Trả tiền mặt trực tiếp cho tài xế</p>
+              </div>
+            </label>
+          </div>
+
+          <div class="navigation-buttons">
+            <button type="button" class="btn-back">← Quay lại</button>
+            <button class="btn-next" id="toStep5">Thanh toán</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- POP-UP THANH TOÁN (mở nền, chỉ hiện khi nhấn nút Thanh toán) -->
+      <div id="paymentModal" class="payment-modal">
+        <div class="payment-modal-content">
+          <span class="close-modal">×</span>
+          <h3 id="modalTitle">Xác nhận thanh toán</h3>
+
+          <div id="modalBody">
+            <!-- Nội dung sẽ được JS chèn vào đây -->
+          </div>
+
+          <div class="modal-actions">
+            <button class="btn-cancel-modal">Đóng</button>
+            <button class="btn-confirm-payment" id="confirmPayment">Xác nhận đã thanh toán</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bước 5: Xác nhận vé -->
+    <section id="step5" class="step-content">
+      <div class="success-card">
+        <i class="fas fa-check-circle success-icon"></i>
+        <h2>Đặt vé thành công!</h2>
+
+        <p style="font-size:18px;margin:20px 0;">
+          Mã vé: <strong style="color:#FFCC00;font-size:24px;" id="ticketCode">SN123456</strong>
+        </p>
+
+        <div id="qrcode"></div>
+
+        <div id="ticketDetails"
+          style="background:#f8f8f8;padding:25px;border-radius:12px;margin:25px 0;text-align:left;line-height:1.8;">
+        </div>
+
+        <p style="margin-top:25px;font-size:16px;color:#27ae60;">
+          <i class="fas fa-phone"></i> Hotline hỗ trợ: <strong>0988.456.789</strong>
+        </p>
+
+        <button onclick="location.href='home.html'" class="btn-home">
+          <i class="fas fa-home"></i> Về trang chủ
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="../script/toast.js"></script>
+  <script src="../script/cu_booking.js"></script>
+</body>
+
+</html>

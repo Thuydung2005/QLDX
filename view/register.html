@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng ký tài khoản - Sao Nghệ Limousine</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="../style/register.css" />
+  <link rel="stylesheet" href="../style/toast.css" />
+</head>
+
+<body>
+
+  <!-- Header giống hệt trang chủ -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-left">
+        <div class="logo">
+          <a href="home.html"><img src="../picture/logo.png" alt="Sao Nghệ"></a>
+        </div>
+        <div class="hotline">
+          <i class="fas fa-phone-volume"></i>
+          <span>Hotline: <strong>0988.456.789</strong></span>
+        </div>
+      </div>
+      <div class="header-right">
+        <a href="login.html" class="btn-login">Đăng nhập</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Form Đăng ký -->
+  <section class="register-section">
+    <div class="register-container">
+      <div class="register-box">
+        <h2>Đăng ký tài khoản</h2>
+        <p class="subtitle">Tạo tài khoản để đặt vé nhanh chóng & nhận ưu đãi độc quyền</p>
+
+        <form id="registerForm">
+          <div class="input-group">
+            <i class="fas fa-user"></i>
+            <input type="text" id="fullname" placeholder="Họ và tên" required />
+          </div>
+
+          <div class="input-group">
+            <i class="fas fa-at"></i>
+            <input type="text" id="username" placeholder="Tên đăng nhập" required />
+          </div>
+
+          <div class="input-group">
+            <i class="fas fa-phone"></i>
+            <input type="tel" id="phone" placeholder="Số điện thoại" maxlength="10" required />
+          </div>
+
+          <div class="input-group">
+            <i class="fas fa-envelope"></i>
+            <input type="email" id="email" placeholder="Email (dùng để nhận OTP)" required />
+          </div>
+
+          <div class="input-group">
+            <i class="fas fa-lock"></i>
+            <input type="password" id="password" placeholder="Mật khẩu (tối thiểu 6 ký tự)" minlength="6" required />
+          </div>
+
+          <div class="input-group">
+            <i class="fas fa-lock"></i>
+            <input type="password" id="confirmPassword" placeholder="Xác nhận mật khẩu" required />
+          </div>
+
+          <div class="register-row">
+            <div class="input-group">
+              <i class="fas fa-venus-mars"></i>
+              <select id="gender" required>
+                <option value="" disabled selected>Giới tính</option>
+                <option value="Nam">Nam</option>
+                <option value="Nữ">Nữ</option>
+                <option value="Khác">Khác</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <i class="fas fa-calendar-alt"></i>
+              <input type="date" id="birth" required />
+            </div>
+          </div>
+
+          <!-- Checkbox đẹp giống login -->
+          <div class="checkbox-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="agree" required />
+              <span class="checkmark"></span>
+              Tôi đã đọc và đồng ý với Điều khoản dịch vụ và Chính sách bảo mật của Sao Nghệ
+            </label>
+          </div>
+
+          <button type="submit" class="btn-register">
+            <span>Tiếp tục & Gửi OTP</span>
+            <i class="fas fa-paper-plane"></i>
+          </button>
+        </form>
+
+        <p class="login-link">
+          Đã có tài khoản? <a href="login.html">Đăng nhập ngay</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popup OTP -->
+  <div id="otpModal" class="otp-modal">
+    <div class="otp-overlay"></div>
+    <div class="otp-content">
+      <i class="fas fa-times close-otp" id="closeOtp"></i>
+      <h3>Xác thực OTP</h3>
+      <p>Mã OTP đã được gửi đến <br><strong id="displayEmail">...</strong></p>
+
+      <div class="otp-inputs">
+        <input type="text" maxlength="1" pattern="\d*">
+        <input type="text" maxlength="1" pattern="\d*">
+        <input type="text" maxlength="1" pattern="\d*">
+        <input type="text" maxlength="1" pattern="\d*">
+        <input type="text" maxlength="1" pattern="\d*">
+        <input type="text" maxlength="1" pattern="\d*">
+      </div>
+
+      <button type="button" class="btn-verify" id="btnVerify">Xác nhận Đăng ký</button>
+      <button type="button" class="btn-resend" id="btnResend">Gửi lại mã (60s)</button>
+    </div>
+  </div>
+
+  <script src="../script/toast.js"></script>
+  <script src="../script/register.js"></script>
+</body>
+
+</html>

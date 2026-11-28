@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sao Nghệ - Xe giường nằm & Limousine cao cấp từ Vinh</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="../style/home.css" />
+  <link rel="stylesheet" href="../style/toast.css" />
+  <link rel="stylesheet" href="../style/chatbox.css" />
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-left">
+        <div class="logo">
+          <a href="home.html"><img src="../picture/logo.png" alt="Sao Nghệ"></a>
+        </div>
+        <div class="hotline">
+          <i class="fas fa-phone-volume"></i>
+          <span>Hotline: <strong>0988.456.789</strong></span>
+        </div>
+      </div>
+      <div class="header-right" id="headerRight">
+        <div id="authButtons">
+          <a href="login.html">Đăng nhập</a>
+          <a href="register.html" class="btn-register">Đăng ký</a>
+        </div>
+        <div id="userProfile" class="user-profile" style="display: none;">
+          <div class="user-info">
+            <span id="userName" class="user-name">Người dùng</span>
+            <div class="user-avatar">
+              <i class="fas fa-user-circle"></i>
+            </div>
+          </div>
+          <div class="user-menu">
+            <a href="history.html"><i class="fas fa-history"></i> Lịch sử đặt vé</a>
+            <a href="#" id="btnLogout"><i class="fas fa-sign-out-alt"></i> Đăng xuất</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Banner Slider -->
+  <section class="banner-slider">
+    <div class="slider">
+      <div class="slide active">
+        <img src="../picture/banner1.png" alt="Khuyến mãi lớn">
+        <div class="banner-caption">
+          <h1>Giảm ngay 50.000đ<br>cho khách hàng mới</h1>
+          <p>Hơn 20 chuyến mỗi ngày – An toàn – Đúng giờ</p>
+        </div>
+      </div>
+      <div class="slide">
+        <img src="../picture/banner2.png" alt="Royal 24 Cabin">
+        <div class="banner-caption">
+          <h1>Royal 24 Cabin<br>Phòng riêng di động</h1>
+          <p>Massage • Màn hình 13" • Toilet • Wifi 5G</p>
+        </div>
+      </div>
+      <div class="slide">
+        <img src="../picture/banner3.png" alt="Chào mừng bạn">
+        <div class="banner-caption">
+          <h1>Chào mừng đến với<br>Sao Nghệ</h1>
+          <p>Đặt vé nhanh chóng – Thanh toán dễ dàng</p>
+        </div>
+      </div>
+
+      <button class="prev-btn"><i class="fas fa-chevron-left"></i></button>
+      <button class="next-btn"><i class="fas fa-chevron-right"></i></button>
+
+      <div class="dots">
+        <span class="dot active" data-slide="0"></span>
+        <span class="dot" data-slide="1"></span>
+        <span class="dot" data-slide="2"></span>
+      </div>
+    </div>
+
+    <!-- Form đặt vé nhanh -->
+    <form id="quickSearchForm" class="search-form">
+      <select id="routeSelect" required>
+        <option value="">Chọn tuyến đường</option>
+        <option value="Vinh-Hà Nội">Vinh - Hà Nội</option>
+        <option value="Vinh-Đà Nẵng">Vinh - Đà Nẵng</option>
+        <option value="Vinh-Huế">Vinh - Huế</option>
+        <option value="Hà Nội-Vinh">Hà Nội - Vinh</option>
+        <option value="Huế-Vinh">Huế - Vinh</option>
+        <option value="Đà Nẵng-Vinh">Đà Nẵng - Vinh</option>
+      </select>
+      <input type="date" id="departDate" required />
+      <button type="submit"><i class="fas fa-search"></i> Tìm chuyến xe</button>
+    </form>
+  </section>
+
+  <!-- Giới thiệu -->
+  <section class="about">
+    <div class="container about-grid">
+      <div class="about-image">
+        <img src="../picture/banner_xe.png" alt="Xe Sao Nghệ cao cấp">
+      </div>
+      <div class="about-text">
+        <h2>Nhà xe Sao Nghệ – Hơn 12 năm uy tín</h2>
+        <p>Chúng tôi tự hào là đơn vị vận tải hành khách hàng đầu từ Vinh đi Hà Nội, Huế, Đà Nẵng với đội xe đời mới
+          2023-2025, tài xế trên 8 năm kinh nghiệm và dịch vụ tận tâm 24/7.</p>
+        <p><strong>Triết lý phục vụ:</strong> “An toàn là số 1 – Khách hàng là thượng đế”</p>
+        <a href="cu_booking.html" class="btn-primary">Đặt vé ngay hôm nay</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tuyến phổ biến -->
+  <section class="popular-routes">
+    <div class="container">
+      <h2>Tuyến đường phổ biến</h2>
+      <div class="routes-grid">
+        <div class="route-card">
+          <img src="../picture/Vinh_Hanoi.png" alt="Vinh - Hà Nội">
+          <div class="info">
+            <h4>Vinh <-> Hà Nội</h4>
+            <p>Giá từ 350.000</p>
+          </div>
+        </div>
+        <div class="route-card">
+          <img src="../picture/Vinh_Danang.png" alt="Vinh - Đà Nẵng">
+          <div class="info">
+            <h4>Vinh <-> Đà Nẵng</h4>
+            <p>Giá từ 280.000đ</p>
+          </div>
+        </div>
+        <div class="route-card">
+          <img src="../picture/Vinh_Hue.png" alt="Vinh - Huế">
+          <div class="info">
+            <h4>Vinh <-> Huế</h4>
+            <p>Giá từ 220.000đ</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tiện ích -->
+  <section class="amenities">
+    <div class="container">
+      <h2>Tiện ích vượt trội trên mọi chuyến xe</h2>
+      <div class="amenities-grid">
+        <div class="amenity-item">
+          <img src="../picture/free_wifi.png" alt="Wifi">
+          <span>Wifi 5G miễn phí</span>
+        </div>
+        <div class="amenity-item">
+          <img src="../picture/charger_phone.png" alt="Sạc">
+          <span>Cổng sạc USB + 220V</span>
+        </div>
+        <div class="amenity-item">
+          <img src="../picture/toilet.png" alt="Toilet">
+          <span>Toilet hiện đại</span>
+        </div>
+        <div class="amenity-item">
+          <img src="../picture/water.png" alt="Nước uống">
+          <span>Nước suối + khăn lạnh</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dòng xe -->
+  <section class="vehicles">
+    <div class="container">
+      <h2>Dòng xe cao cấp của Sao Nghệ</h2>
+      <div class="veh-grid">
+        <div class="veh-card">
+          <img src="../picture/24cabin.png" alt="Royal 24 Cabin">
+          <h3>Royal 24 Cabin</h3>
+          <p>24 giường phòng riêng • Massage • Màn hình riêng • Toilet</p>
+        </div>
+        <div class="veh-card">
+          <img src="../picture/34cabin.png" alt="VIP Limousine 34">
+          <h3>VIP Limousine 34 giường</h3>
+          <p>Giá tiết kiệm • Đầy đủ tiện ích • Thoáng đãng</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <img src="../picture/logo.png" alt="Sao Nghệ" class="footer-logo">
+        <p>Nhà xe Sao Nghệ – Đồng hành cùng bạn trên mọi nẻo đường</p>
+      </div>
+      <div class="footer-col">
+        <h4>Liên hệ</h4>
+        <p><i class="fas fa-map-marker-alt"></i> 125 Lê Lợi, TP. Vinh, Nghệ An</p>
+        <p><i class="fas fa-phone"></i> 0988.456.789</p>
+        <p><i class="fas fa-envelope"></i> hotro@saonghe.vn</p>
+      </div>
+      <div class="footer-col">
+        <h4>Theo dõi chúng tôi</h4>
+        <div class="social">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" aria-label="Zalo"><i class="fas fa-comment-dots"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© 2025 Nhà xe Sao Nghệ. All rights reserved. Phát triển bởi YourTeam</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script/toast.js"></script>
+  <script src="../script/home.js"></script>
+  <script src="../script/chatbox.js"></script>
+</body>
+
+</html>

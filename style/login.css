@@ -1,0 +1,377 @@
+/* login.css - Đã đồng bộ hoàn toàn 2025 + ẩn thanh cuộn */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Ẩn thanh cuộn nhưng vẫn scroll được */
+html {
+    scrollbar-width: none;
+    /* Firefox */
+}
+
+body {
+    -ms-overflow-style: none;
+    /* IE & Edge */
+}
+
+body::-webkit-scrollbar {
+    display: none;
+    /* Chrome, Safari, Opera */
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f4f7f6;
+    color: #333;
+    min-height: 100vh;
+}
+
+/* Header giống hệt trang chủ */
+.header {
+    background: #111;
+    padding: 15px 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    max-width: none;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.logo img {
+    height: 52px;
+    transition: 0.3s;
+}
+
+.logo img:hover {
+    transform: scale(1.05);
+}
+
+.hotline {
+    color: #fff;
+    font-size: 17px;
+}
+
+.hotline i {
+    color: #FFCC00;
+    margin-right: 8px;
+}
+
+.hotline strong {
+    color: #FFCC00;
+}
+
+.header-right a {
+    color: #fff;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 15px;
+}
+
+.header-right .btn-register,
+.header-right .btn-login {
+    background: #FFCC00;
+    color: #000;
+    padding: 10px 24px;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.header-right .btn-register:hover,
+.header-right .btn-login:hover {
+    background: #ffb800;
+    transform: translateY(-2px);
+}
+
+/* Main Login */
+.login-section {
+    padding-top: 130px;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.login-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 20% 80%, rgba(255, 204, 0, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 204, 0, 0.03) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 480px;
+    padding: 0 20px;
+    z-index: 2;
+}
+
+.login-box {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 50px 40px;
+    border: 1px solid #e1e4e8;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+    text-align: center;
+}
+
+.login-box h2 {
+    font-size: 34px;
+    color: #111;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #666;
+    margin-bottom: 40px;
+    font-size: 16px;
+}
+
+/* Input */
+.input-group {
+    position: relative;
+    margin-bottom: 24px;
+    text-align: left;
+}
+
+.input-group i {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #FFCC00;
+    font-size: 18px;
+    z-index: 2;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 18px 18px 18px 56px;
+    border-radius: 16px;
+    border: 1.5px solid #e1e4e8;
+    background: #f9fafb;
+    color: #111;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #FFCC00;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(255, 204, 0, 0.1);
+}
+
+.toggle-password {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #FFCC00;
+    font-size: 19px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.toggle-password:hover {
+    background: rgba(255, 204, 0, 0.2);
+}
+
+/* Options & Button */
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 25px 0 35px;
+    font-size: 14.5px;
+    color: #555;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.remember-me input {
+    display: none;
+}
+
+.checkmark {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #FFCC00;
+    border-radius: 6px;
+    margin-right: 10px;
+    position: relative;
+    top: 1px;
+}
+
+.remember-me input:checked+.checkmark::after {
+    content: '\f00c';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    color: #000;
+    background: #FFCC00;
+    position: absolute;
+    inset: 0;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+}
+
+.forgot-pass {
+    color: #FFCC00;
+    text-decoration: none;
+}
+
+.forgot-pass:hover {
+    text-decoration: underline;
+}
+
+.btn-login {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(90deg, #FFCC00, #ffb800);
+    color: #000;
+    font-size: 18px;
+    font-weight: 700;
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-login:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 30px rgba(255, 204, 0, 0.4);
+}
+
+.btn-login i {
+    margin-left: 10px;
+    transition: 0.4s;
+}
+
+.btn-login:hover i {
+    transform: translateX(6px);
+}
+
+.register-link {
+    margin-top: 30px;
+    color: #aaa;
+}
+
+.register-link a {
+    color: #FFCC00;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.register-link a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+    .login-box {
+        padding: 40px 25px;
+    }
+
+    .login-box h2 {
+        font-size: 30px;
+    }
+}
+
+/* Toast Notification Đẹp */
+.toast-notification {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    min-width: 300px;
+    background: #fff;
+    color: #333;
+    padding: 16px 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px;
+    z-index: 10000;
+    opacity: 0;
+    transform: translateX(100%);
+    transition: all 0.4s ease;
+}
+
+.toast-notification.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.toast-notification i {
+    font-size: 24px;
+}
+
+.toast-success i {
+    color: #28a745;
+}
+
+.toast-error i {
+    color: #dc3545;
+}
+
+.toast-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 4px;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.toast-progress::after {
+    content: '';
+    display: block;
+    height: 100%;
+    background: #FFCC00;
+    animation: toastProgress 3s linear forwards;
+}
+
+@keyframes toastProgress {
+    from {
+        width: 100%;
+    }
+
+    to {
+        width: 0%;
+    }
+}

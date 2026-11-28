@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lịch sử đặt vé - Sao Nghệ Limousine</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="../style/home.css" />
+    <link rel="stylesheet" href="../style/toast.css" />
+    <style>
+        .history-section {
+            padding-top: 130px;
+            min-height: 100vh;
+            background: #f4f7f6;
+            color: #333;
+        }
+
+        .history-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .history-header {
+            margin-bottom: 40px;
+            border-left: 4px solid #FFCC00;
+            padding-left: 20px;
+        }
+
+        .history-header h2 {
+            font-size: 32px;
+            color: #111;
+            margin-bottom: 5px;
+        }
+
+        .history-header p {
+            color: #666;
+        }
+
+        .booking-card {
+            background: #fff;
+            border: 1px solid #e1e4e8;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 20px;
+            transition: 0.3s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .booking-card:hover {
+            background: #fff;
+            border-color: #FFCC00;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(255, 204, 0, 0.15);
+        }
+
+        .booking-info h4 {
+            color: #111;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .booking-info p {
+            margin-bottom: 5px;
+            color: #555;
+            font-size: 15px;
+        }
+
+        .booking-info i {
+            width: 25px;
+            color: #FFCC00;
+        }
+
+        .booking-status {
+            text-align: right;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .status-success {
+            background: rgba(40, 167, 69, 0.2);
+            color: #28a745;
+        }
+
+        .status-pending {
+            background: rgba(255, 193, 7, 0.2);
+            color: #ffc107;
+        }
+
+        .status-cancelled {
+            background: rgba(220, 53, 69, 0.2);
+            color: #dc3545;
+        }
+
+        .amount {
+            font-size: 22px;
+            font-weight: 700;
+            color: #dc2626;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 0;
+        }
+
+        .empty-state i {
+            font-size: 80px;
+            color: rgba(255, 204, 0, 0.2);
+            margin-bottom: 20px;
+        }
+
+        .empty-state p {
+            font-size: 18px;
+            color: #aaa;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="header-left">
+                <div class="logo">
+                    <a href="home.html"><img src="../picture/logo.png" alt="Sao Nghệ"></a>
+                </div>
+                <div class="hotline">
+                    <i class="fas fa-phone-volume"></i>
+                    <span>Hotline: <strong>0988.456.789</strong></span>
+                </div>
+            </div>
+            <div class="header-right" id="headerRight">
+                <div id="authButtons">
+                    <a href="login.html">Đăng nhập</a>
+                    <a href="register.html" class="btn-register">Đăng ký</a>
+                </div>
+                <div id="userProfile" class="user-profile" style="display: none;">
+                    <div class="user-info">
+                        <span id="userName" class="user-name">Người dùng</span>
+                        <div class="user-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                    </div>
+                    <div class="user-menu">
+                        <a href="history.html"><i class="fas fa-history"></i> Lịch sử đặt vé</a>
+                        <a href="#" id="btnLogout"><i class="fas fa-sign-out-alt"></i> Đăng xuất</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="history-section">
+        <div class="history-container">
+            <div class="history-header">
+                <h2>Lịch sử đặt vé</h2>
+                <p>Xem lại thông tin các chuyến xe bạn đã đặt</p>
+            </div>
+
+            <div id="bookingList">
+                <!-- Danh sách vé sẽ được render ở đây -->
+                <div class="empty-state">
+                    <i class="fas fa-ticket-alt"></i>
+                    <p>Đang tải dữ liệu...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="../script/toast.js"></script>
+    <script src="../script/home.js"></script>
+    <script src="../script/history.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý chuyến xe - Sao Nghệ Admin</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- Select2 -->
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../style/ad_route.css">
+    <link rel="stylesheet" href="../style/toast.css">
+
+    <!-- jQuery + Select2 -->
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo">
+            <img src="../picture/logo.png" alt="Sao Nghệ">
+        </div>
+        <nav class="menu">
+            <a href="report.html" class="menu-item"><i class="fas fa-chart-bar"></i><span>Báo cáo thống kê</span></a>
+            <a href="ad_vehicle.html" class="menu-item"><i class="fas fa-bus"></i><span>Quản lý xe</span></a>
+            <a href="ad_route.html" class="menu-item active"><i class="fas fa-route"></i><span>Quản lý chuyến</span></a>
+            <a href="ad_booking.html" class="menu-item"><i class="fas fa-ticket-alt"></i><span>Quản lý đặt vé</span></a>
+            <a href="ad_account.html" class="menu-item"><i class="fas fa-users-cog"></i><span>Quản lý tài
+                    khoản</span></a>
+            <a href="ad_customer.html" class="menu-item"><i class="fas fa-users"></i><span>Quản lý khách hàng</span></a>
+            <a href="../login.html" class="menu-item logout"><i class="fas fa-sign-out-alt"></i><span>Đăng
+                    xuất</span></a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <header class="topbar">
+            <h2>Quản lý chuyến xe</h2>
+            <div class="user-info">
+                <span>Xin chào, <strong>Admin</strong></span>
+                <i class="fas fa-user-circle"></i>
+            </div>
+        </header>
+
+        <div class="content">
+            <!-- Bộ lọc -->
+            <div class="filter-section">
+                <div class="filter-group">
+                    <label><i class="fas fa-calendar"></i> Ngày khởi hành</label>
+                    <input type="date" id="filterDate">
+                </div>
+                <div class="filter-group">
+                    <label><i class="fas fa-map-marker-alt"></i> Tuyến đường</label>
+                    <select id="filterRoute">
+                        <option value="">Tất cả tuyến</option>
+                        <option value="Vinh - Hà Nội">Vinh - Hà Nội</option>
+                        <option value="Vinh - Đà Nẵng">Vinh - Đà Nẵng</option>
+                        <option value="Vinh - Huế">Vinh - Huế</option>
+                        <option value="Huế - Vinh">Huế - Vinh</option>
+                        <option value="Đà Nẵng - Vinh">Đà Nẵng - Vinh</option>
+                        <option value="Hà Nội - Vinh">Hà Nội - Vinh</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label><i class="fas fa-toggle-on"></i> Trạng thái mở bán</label>
+                    <select id="filterSeatStatus">
+                        <option value="">Tất cả</option>
+                        <option value="Đã mở bán vé">Đã mở bán vé</option>
+                        <option value="Chưa mở bán vé">Chưa mở bán vé</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label><i class="fas fa-bus"></i> Trạng thái chuyến</label>
+                    <select id="filterTripStatus">
+                        <option value="">Tất cả</option>
+                        <option value="Chưa xuất bến">Chưa xuất bến</option>
+                        <option value="Đang di chuyển">Đang di chuyển</option>
+                        <option value="Đã kết thúc chuyến">Đã kết thúc chuyến</option>
+                    </select>
+                </div>
+                <button class="btn-filter" id="applyFilter">Lọc</button>
+                <button class="btn-reset" id="resetFilter">Đặt lại</button>
+            </div>
+
+            <div class="page-header">
+                <h3>Danh sách chuyến xe</h3>
+                <button class="btn-add" id="openAddModal">
+                    Thêm chuyến mới
+                </button>
+            </div>
+
+            <div class="table-container">
+                <table id="routeTable">
+                    <thead>
+                        <tr>
+                            <th>Mã</th>
+                            <th>Tuyến đường</th>
+                            <th>Biển số</th>
+                            <th>Loại xe</th>
+                            <th>Khởi hành</th>
+                            <th>Ghế trống</th>
+                            <th>Giá vé</th>
+                            <th>Trạng thái mở bán</th>
+                            <th>Trạng thái chuyến</th>
+                            <th>Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Thêm/Sửa -->
+    <div class="modal" id="routeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Thêm chuyến mới</h3>
+                <span class="close">×</span>
+            </div>
+            <div class="modal-body">
+                <form id="routeForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Tuyến đường *</label>
+                            <select id="routePath" required>
+                                <option value="">-- Chọn tuyến --</option>
+                                <option value="Vinh - Hà Nội">Vinh - Hà Nội</option>
+                                <option value="Vinh - Đà Nẵng">Vinh - Đà Nẵng</option>
+                                <option value="Vinh - Huế">Vinh - Huế</option>
+                                <option value="Huế - Vinh">Huế - Vinh</option>
+                                <option value="Đà Nẵng - Vinh">Đà Nẵng - Vinh</option>
+                                <option value="Hà Nội - Vinh">Hà Nội - Vinh</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Biển số xe *</label>
+                            <select id="vehiclePlate" required style="width:100%;"></select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Ngày khởi hành *</label>
+                            <input type="date" id="departureDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Giờ khởi hành *</label>
+                            <input type="time" id="departureTime" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Giá vé (VNĐ) *</label>
+                            <input type="number" id="ticketPrice" required min="0" step="1000">
+                        </div>
+                        <div class="form-group">
+                            <label>Trạng thái chuyến</label>
+                            <select id="tripStatus">
+                                <option value="Chưa xuất bến">Chưa xuất bến</option>
+                                <option value="Đang di chuyển">Đang di chuyển</option>
+                                <option value="Đã kết thúc chuyến">Đã kết thúc chuyến</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Trạng thái mở bán</label>
+                            <select id="statusSale">
+                                <option value="Đã mở bán vé">Đã mở bán vé</option>
+                                <option value="Chưa mở bán vé">Chưa mở bán vé</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-save">Lưu lại</button>
+                        <button type="button" class="btn-cancel">Hủy</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Chi tiết chuyến -->
+    <div class="modal detail-modal" id="detailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Chi tiết chuyến xe #<span id="detailId">1</span></h3>
+                <span class="close">×</span>
+            </div>
+            <div class="modal-body">
+                <div class="detail-info-grid">
+                    <div class="detail-info-item">
+                        <label>Tuyến đường</label>
+                        <p id="detailRoute">-</p>
+                    </div>
+                    <div class="detail-info-item">
+                        <label>Phương tiện</label>
+                        <p id="detailVehicle">-</p>
+                    </div>
+                </div>
+
+                <div class="detail-info-grid">
+                    <div class="detail-info-item">
+                        <label>Ngày giờ khởi hành</label>
+                        <p id="detailDeparture">-</p>
+                    </div>
+                    <div class="detail-info-item">
+                        <label>Giá vé</label>
+                        <p id="detailPrice">-</p>
+                    </div>
+                </div>
+
+                <div class="detail-status-grid">
+                    <div class="detail-status-card">
+                        <label>Số ghế trống</label>
+                        <div class="value" id="detailSeats">-</div>
+                    </div>
+                    <div class="detail-status-card">
+                        <label>Trạng thái mở bán</label>
+                        <div class="status available" id="detailSeatStatus">Còn chỗ</div>
+                    </div>
+                    <div class="detail-status-card">
+                        <label>Trạng thái chuyến</label>
+                        <div class="status available" id="detailTripStatus">Chưa xuất bến</div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../script/toast.js"></script>
+    <script src="../script/admin_shared.js"></script>
+    <script src="../script/ad_route.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,508 @@
+/* register.css - Đã đồng bộ hoàn toàn 2025 + ẩn thanh cuộn */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Ẩn thanh cuộn nhưng vẫn scroll được */
+html {
+  scrollbar-width: none;
+}
+
+body {
+  -ms-overflow-style: none;
+}
+
+body::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #f4f7f6;
+  color: #333;
+  min-height: 100vh;
+}
+
+/* Header giống hệt trang chủ */
+.header {
+  background: #111;
+  padding: 15px 0;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 40px;
+  max-width: none;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.logo img {
+  height: 52px;
+  transition: 0.3s;
+}
+
+.logo img:hover {
+  transform: scale(1.05);
+}
+
+.hotline {
+  color: #fff;
+  font-size: 17px;
+}
+
+.hotline i {
+  color: #FFCC00;
+  margin-right: 8px;
+}
+
+.hotline strong {
+  color: #FFCC00;
+}
+
+.header-right a {
+  color: #fff;
+  text-decoration: none;
+  margin-left: 25px;
+  font-size: 15px;
+}
+
+.header-right .btn-register,
+.header-right .btn-login {
+  background: #FFCC00;
+  color: #000;
+  padding: 10px 24px;
+  border-radius: 30px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.header-right .btn-register:hover,
+.header-right .btn-login:hover {
+  background: #ffb800;
+  transform: translateY(-2px);
+}
+
+/* Form */
+.register-section {
+  padding-top: 130px;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.register-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 20% 80%, rgba(255, 204, 0, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 204, 0, 0.03) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.register-container {
+  max-width: 500px;
+  width: 100%;
+  padding: 0 20px;
+}
+
+.register-box {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 50px 45px;
+  border: 1px solid #e1e4e8;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+  text-align: center;
+}
+
+.register-box h2 {
+  font-size: 34px;
+  color: #111;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #666;
+  margin-bottom: 40px;
+  font-size: 16px;
+}
+
+.input-group {
+  position: relative;
+  margin-bottom: 24px;
+}
+
+.input-group i {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #FFCC00;
+  font-size: 18px;
+  z-index: 2;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 18px 18px 18px 56px;
+  border-radius: 16px;
+  border: 1.5px solid #e1e4e8;
+  background: #f9fafb;
+  color: #111;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: #FFCC00;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(255, 204, 0, 0.1);
+}
+
+/* Checkbox đẹp giống login */
+.checkbox-group {
+  margin: 30px 0 15px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  font-size: 14.5px;
+  color: #ddd;
+  cursor: pointer;
+  line-height: 1.55;
+  user-select: none;
+}
+
+.checkbox-label input {
+  display: none;
+}
+
+.checkmark {
+  width: 22px;
+  height: 22px;
+  border: 2px solid #FFCC00;
+  border-radius: 8px;
+  margin-right: 12px;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.05);
+  transition: all 0.3s;
+  margin-top: 2px;
+  position: relative;
+}
+
+.checkbox-label input:checked+.checkmark {
+  background: #FFCC00;
+  border-color: #FFCC00;
+}
+
+.checkbox-label input:checked+.checkmark::after {
+  content: '\f00c';
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+  color: #000;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 14px;
+}
+
+.checkbox-label a {
+  color: #FFCC00;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.checkbox-label a:hover {
+  text-decoration: underline;
+}
+
+/* Nút đăng ký */
+.btn-register {
+  width: 100%;
+  padding: 18px;
+  background: linear-gradient(90deg, #FFCC00, #ffb800);
+  color: #000;
+  font-size: 18px;
+  font-weight: 700;
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-register:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 30px rgba(255, 204, 0, 0.4);
+}
+
+.btn-register i {
+  margin-left: 10px;
+  transition: 0.4s;
+}
+
+.btn-register:hover i {
+  transform: translateX(6px);
+}
+
+.login-link {
+  margin-top: 30px;
+  color: #aaa;
+  font-size: 15px;
+}
+
+.login-link a {
+  color: #FFCC00;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.login-link a:hover {
+  text-decoration: underline;
+}
+
+/* 3. Modal OTP */
+.otp-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: none;
+  /* Hidden by default */
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.otp-modal.active {
+  display: flex;
+}
+
+.otp-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(10px);
+}
+
+.otp-content {
+  position: relative;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 204, 0, 0.3);
+  padding: 40px;
+  border-radius: 24px;
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+  animation: modalIn 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.otp-content h3 {
+  color: #FFCC00;
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.otp-content p {
+  color: #ccc;
+  font-size: 15px;
+  margin-bottom: 30px;
+  line-height: 1.5;
+}
+
+.otp-inputs {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.otp-inputs input {
+  width: 45px;
+  height: 55px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  text-align: center;
+  color: #fff;
+  font-size: 24px;
+  font-weight: 700;
+  transition: 0.3s;
+}
+
+.otp-inputs input:focus {
+  outline: none;
+  border-color: #FFCC00;
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 15px rgba(255, 204, 0, 0.3);
+}
+
+.btn-verify {
+  width: 100%;
+  padding: 16px;
+  background: #FFCC00;
+  color: #000;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-verify:hover {
+  background: #ffb800;
+  transform: translateY(-2px);
+}
+
+.btn-resend {
+  margin-top: 20px;
+  background: none;
+  border: none;
+  color: #FFCC00;
+  font-size: 14px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.close-otp {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: 0.3s;
+}
+
+.close-otp:hover {
+  opacity: 1;
+}
+
+/* 3. Refined Gender Select & DOB Row */
+.register-row {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+.register-row .input-group {
+  margin-bottom: 0;
+  flex: 1;
+}
+
+.input-group select {
+  width: 100%;
+  padding: 18px 18px 18px 56px;
+  border-radius: 16px;
+  border: 1.5px solid #e1e4e8;
+  background: #f9fafb;
+  color: #111;
+  font-size: 16px;
+  appearance: none;
+  cursor: pointer;
+}
+
+.input-group select option {
+  background: #fff;
+  color: #111;
+}
+
+/* 4. OTP Section Styles */
+.otp-section {
+  display: none;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 204, 0, 0.2);
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.otp-header {
+  color: #FFCC00;
+  font-size: 14px;
+  margin-bottom: 15px;
+  font-weight: 500;
+}
+
+.otp-input-wrapper {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.btn-send-otp {
+  background: rgba(255, 204, 0, 0.15);
+  border: 1px solid #FFCC00;
+  color: #FFCC00;
+  padding: 0 20px;
+  border-radius: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+  white-space: nowrap;
+}
+
+.btn-send-otp:hover:not(:disabled) {
+  background: #FFCC00;
+  color: #000;
+}
+
+.btn-send-otp:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .register-box {
+    padding: 40px 25px;
+  }
+
+  .register-box h2 {
+    font-size: 30px;
+  }
+}

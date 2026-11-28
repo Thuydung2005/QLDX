@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý đặt vé - Sao Nghệ Admin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../style/ad_booking.css">
+    <link rel="stylesheet" href="../style/toast.css">
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <div class="logo"><img src="../picture/logo.png" alt="Sao Nghệ"></div>
+        <nav class="menu">
+            <a href="report.html" class="menu-item"><i class="fas fa-chart-bar"></i><span>Báo cáo thống kê</span></a>
+            <a href="ad_vehicle.html" class="menu-item"><i class="fas fa-bus"></i><span>Quản lý xe</span></a>
+            <a href="ad_route.html" class="menu-item"><i class="fas fa-route"></i><span>Quản lý chuyến</span></a>
+            <a href="ad_booking.html" class="menu-item active"><i class="fas fa-ticket-alt"></i><span>Quản lý đặt
+                    vé</span></a>
+            <a href="ad_account.html" class="menu-item"><i class="fas fa-users-cog"></i><span>Quản lý tài
+                    khoản</span></a>
+            <a href="ad_customer.html" class="menu-item"><i class="fas fa-users"></i><span>Quản lý khách hàng</span></a>
+            <a href="login.html" class="menu-item logout"><i class="fas fa-sign-out-alt"></i><span>Đăng xuất</span></a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <header class="topbar">
+            <h2>Quản lý đặt vé</h2>
+            <div class="user-info"><span>Xin chào, <strong>Admin</strong></span><i class="fas fa-user-circle"></i></div>
+        </header>
+
+        <div class="content">
+            <div class="filter-section">
+                <div class="filter-group">
+                    <label><i class="fas fa-search"></i> Tìm kiếm</label>
+                    <input type="text" id="searchBooking" placeholder="Tên, SĐT, mã vé...">
+                </div>
+                <div class="filter-group">
+                    <label><i class="fas fa-calendar"></i> Ngày đi</label>
+                    <input type="date" id="filterDate">
+                </div>
+                <div class="filter-group">
+                    <label><i class="fas fa-route"></i> Tuyến</label>
+                    <select id="filterRoute">
+                        <option value="">Tất cả</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label><i class="fas fa-money-check"></i> Thanh toán</label>
+                    <select id="filterStatus">
+                        <option value="">Tất cả</option>
+                        <option value="Đã thanh toán">Đã thanh toán</option>
+                        <option value="Chưa thanh toán">Chưa thanh toán</option>
+                    </select>
+                </div>
+                <button class="btn-filter" id="applyFilter">Lọc</button>
+                <button class="btn-reset" id="resetFilter">Đặt lại</button>
+            </div>
+
+            <div class="page-header">
+                <h3>Danh sách đặt vé</h3>
+                <button class="btn-add" id="openAddModal">Đặt vé mới</button>
+            </div>
+
+            <div class="table-container">
+                <table id="bookingTable">
+                    <thead>
+                        <tr>
+                            <th>Mã vé</th>
+                            <th>Khách hàng</th>
+                            <th>SĐT</th>
+                            <th>Chuyến xe</th>
+                            <th>Ghế</th>
+                            <th>Đón</th>
+                            <th>Trả</th>
+                            <th>Giá vé</th>
+                            <th>Thanh toán</th>
+                            <th>Hủy / Đổi</th>
+                            <th>Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Đặt vé / Sửa / Đổi vé -->
+    <div class="modal big-modal" id="bookingModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Đặt vé mới</h3>
+                <div id="holdTimerContainer" class="hold-timer"
+                    style="display: none; margin-left: auto; margin-right: 20px;">
+                    <i class="fas fa-clock"></i> <span id="holdTimer">05:00</span>
+                </div>
+                <span class="close">×</span>
+            </div>
+            <div class="modal-body">
+
+                <!-- Bước 1: Chọn ngày + tuyến -->
+                <div id="step1" class="step">
+                    <h3 class="step-title">Bước 1: Chọn ngày đi và tuyến đường</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Ngày đi *</label>
+                            <input type="date" id="pickDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Tuyến đường *</label>
+                            <select id="pickRoute" required>
+                                <option value="">-- Chọn tuyến --</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn-next" id="toStep2">Tiếp theo</button>
+                    </div>
+                </div>
+
+                <!-- Bước 2: Chọn chuyến -->
+                <div id="step2" class="step" style="display:none;">
+                    <h3 class="step-title">Bước 2: Chọn chuyến xe</h3>
+                    <div id="tripList" class="trip-list"></div> <!-- JS sẽ thêm các chuyến xe vào đây -->
+                    <div class="form-actions">
+                        <button class="btn-prev" id="backToStep1">← Quay lại</button>
+                    </div>
+                </div>
+
+                <!-- Bước 3: Chọn ghế -->
+                <div id="step3" class="step" style="display:none;">
+                    <h3 class="step-title">Bước 3: Chọn ghế (Tối đa 5 ghế)</h3>
+                    <div id="selectedTripInfo" style="margin-bottom:20px; color:#FFCC00; font-weight:bold;"></div>
+                    <div class="seat-map-container">
+                        <div id="seatMap"></div>
+                        <div class="seat-legend">
+                            <span><i class="available"></i> Có sẵn</span>
+                            <span><i class="booked"></i> Đã đặt</span>
+                            <span><i class="hidden"></i> Ẩn</span>
+                            <span><i class="selected"></i> Đã chọn</span>
+                        </div>
+                        <div class="selected-seats-info">
+                            <p><strong>Ghế đã chọn:</strong> <span id="selectedSeatsDisplay">Chưa chọn</span></p>
+                            <p><strong>Tổng tiền:</strong> <span id="totalPriceDisplay" style="color:#FFCC00;">0đ</span>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-prev" id="backToStep2">← Quay lại</button>
+                        <button type="button" class="btn-next" id="toStep4">Tiếp tục</button>
+                        <button type="button" class="btn-change-trip" id="changeTripBtn" style="display:none;">Đổi
+                            chuyến xe</button>
+                    </div>
+                </div>
+
+                <!-- Bước 4: Thông tin khách -->
+                <div id="step4" class="step" style="display:none;">
+                    <h3 class="step-title">Bước 4: Nhập thông tin khách hàng</h3>
+
+                    <!-- THÊM DÒNG NÀY: <form id="bookingForm"> -->
+                    <form id="bookingForm">
+                        <div class="booking-summary-card">
+                            <p><strong>Chuyến:</strong> <span id="selectedTripInfo">Chưa chọn</span></p>
+                            <p><strong>Ghế:</strong> <span id="selectedSeatsDisplay" class="highlight">Chưa chọn</span>
+                            </p>
+                            <p><strong>Tổng tiền:</strong> <span id="totalPriceDisplay" class="total-price">0đ</span>
+                            </p>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group" style="flex:1;">
+                                <label>Tìm khách hàng (SĐT / Tên)</label>
+                                <div class="search-wrapper" style="display:flex;gap:10px; position:relative;">
+                                    <input type="text" id="quickSearchPhone" placeholder="Nhập SĐT hoặc Tên để tìm..."
+                                        autocomplete="off">
+                                    <button type="button" id="btnAddCustomer" class="btn-add-customer"
+                                        style="white-space:nowrap; padding: 0 15px; background:#2ecc71; color:white; border:none; border-radius:5px; cursor:pointer;">
+                                        <i class="fas fa-plus"></i> Thêm khách hàng
+                                    </button>
+                                    <div id="searchDropdown" class="search-results-dropdown"
+                                        style="top:100%; left:0; width:100%; margin-top:5px;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Họ tên *</label>
+                                <input type="text" id="customerName" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Số điện thoại *</label>
+                                <input type="tel" id="customerPhone" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="customerEmail" placeholder="example@email.com">
+                            </div>
+                            <div class="form-group">
+                                <label>Giới tính</label>
+                                <select id="customerGender">
+                                    <option value="">-- Chọn --</option>
+                                    <option value="Nam">Nam</option>
+                                    <option value="Nữ">Nữ</option>
+                                    <option value="Khác">Khác</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Điểm đón</label>
+                                <input type="text" id="pickupPoint">
+                            </div>
+                            <div class="form-group">
+                                <label>Điểm trả</label>
+                                <input type="text" id="dropoffPoint">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Phương thức thanh toán</label>
+                                <select id="paymentMethod">
+                                    <option value="Tiền mặt">Tiền mặt</option>
+                                    <option value="Chuyển khoản">Chuyển khoản</option>
+                                    <option value="COD">COD</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Trạng thái thanh toán</label>
+                                <select id="paymentStatus">
+                                    <option value="Chưa thanh toán">Chưa thanh toán</option>
+                                    <option value="Đã thanh toán">Đã thanh toán</option>
+                                </select>
+                            </div>
+                        </div>
+
+
+                        <div class="form-actions">
+                            <button type="button" class="btn-prev" id="backToStep3">← Quay lại</button>
+                            <button type="submit" class="btn-save">Lưu vé</button>
+                            <button type="button" class="btn-cancel" id="cancelTicketInEdit"
+                                style="background:#e74c3c;color:#fff;display:none;">Hủy vé</button>
+                        </div>
+                    </form>
+                    <!-- KẾT THÚC FORM -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Chi tiết vé -->
+    <div class="modal" id="detailModal">
+        <div class="modal-content" style="max-width:850px;">
+            <div class="modal-header">
+                <h3>Chi tiết vé</h3>
+                <span class="close">×</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-row">
+                    <div class="form-group"><label>Mã vé:</label> <strong id="viewCode"></strong></div>
+                    <div class="form-group"><label>Ngày đặt:</label> <span id="viewBookedDate"></span></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label>Họ tên:</label> <span id="viewName"></span></div>
+                    <div class="form-group"><label>SĐT:</label> <span id="viewPhone"></span></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label>Tuyến:</label> <span id="viewRoute"></span></div>
+                    <div class="form-group"><label>Ngày giờ:</label> <span id="viewDateTime"></span></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label>Đón:</label> <span id="viewPickup"></span></div>
+                    <div class="form-group"><label>Trả:</label> <span id="viewDropoff"></span></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label>Ghế:</label> <strong id="viewSeat"
+                            style="color:#FFCC00;font-size:20px;"></strong></div>
+                    <div class="form-group"><label>Giá:</label> <strong id="viewPrice" style="color:#FFCC00;"></strong>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label>PTTT:</label> <span id="viewPaymentMethod"></span></div>
+                    <div class="form-group"><label>Thanh toán:</label> <span id="viewPaymentStatus"
+                            class="status paid"></span></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Hủy / Đổi:</label>
+                        <span id="viewCancelStatus" class="status cancelled"></span>
+                    </div>
+                </div>
+
+                <!-- Lịch sử Đổi vé -->
+                <div id="exchangeHistoryBox" class="history-box history-box-yellow" style="display:none;">
+                    <div id="exchangeHistoryContent"></div>
+                </div>
+
+                <!-- Lịch sử Hủy vé -->
+                <div id="cancelHistoryBox" class="history-box history-box-red" style="display:none;">
+                    <div id="cancelHistoryContent"></div>
+                </div>
+            </div>
+            <div class="form-actions detail-modal-actions">
+                <button class="btn-print" id="printTicketBtn">
+                    <i class="fas fa-print"></i> In vé
+                </button>
+                <button class="btn-cancel" id="cancelTicketBtn">
+                    <i class="fas fa-trash-alt"></i> Hủy vé
+                </button>
+                <button class="btn-edit" id="changeTicketBtnInView" style="background: #3498db; color: #fff;">
+                    <i class="fas fa-exchange-alt"></i> Đổi vé
+                </button>
+                <button type="button" class="btn-cancel" id="closeDetailBtn">
+                    <i class="fas fa-times"></i> Đóng
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="printArea" style="display:none;"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="../script/toast.js"></script>
+    <script src="../script/admin_shared.js"></script>
+    <script src="../script/ad_booking.js"></script>
+</body>
+
+</html>
+
+

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Báo cáo thống kê - Sao Nghệ Admin</title>
+    <link rel="stylesheet" href="../style/report.css">
+    <link rel="stylesheet" href="../style/toast.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo">
+            <img src="../picture/logo.png" alt="Sao Nghệ">
+        </div>
+        <nav class="menu">
+            <a href="report.html" class="menu-item active"><i class="fas fa-chart-bar"></i><span>Báo cáo thống
+                    kê</span></a>
+            <a href="ad_vehicle.html" class="menu-item"><i class="fas fa-bus"></i><span>Quản lý xe</span></a>
+            <a href="ad_route.html" class="menu-item"><i class="fas fa-route"></i><span>Quản lý chuyến</span></a>
+            <a href="ad_booking.html" class="menu-item"><i class="fas fa-ticket-alt"></i><span>Quản lý đặt vé</span></a>
+            <a href="ad_account.html" class="menu-item"><i class="fas fa-users-cog"></i><span>Quản lý tài
+                    khoản</span></a>
+            <a href="ad_customer.html" class="menu-item"><i class="fas fa-users"></i><span>Quản lý khách hàng</span></a>
+            <a href="login.html" class="menu-item logout">
+                <i class="fas fa-sign-out-alt"></i><span>Đăng xuất</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Nội dung chính -->
+    <div class="main-content">
+        <header class="topbar">
+            <h2>Báo cáo thống kê</h2>
+            <div class="user-info">
+                <span>Xin chào, <strong>Admin</strong></span>
+                <i class="fas fa-user-circle"></i>
+            </div>
+        </header>
+
+        <div class="content">
+            <!-- Bộ lọc thời gian & tuyến -->
+            <div class="filter-section">
+                <div class="filter-group">
+                    <label><i class="fas fa-calendar-alt"></i> Từ ngày</label>
+                    <input type="date" id="filterStartDate">
+                </div>
+                <div class="filter-group">
+                    <label><i class="fas fa-calendar-alt"></i> Đến ngày</label>
+                    <input type="date" id="filterEndDate">
+                </div>
+                <div class="filter-group">
+                    <label><i class="fas fa-route"></i> Tuyến đường</label>
+                    <select id="filterRoute">
+                        <option value="">Tất cả các tuyến</option>
+                        <option value="Vinh-Hà Nội">Vinh-Hà Nội</option>
+                        <option value="Vinh-Đà Nẵng">Vinh-Đà Nẵng</option>
+                        <option value="Vinh-Huế">Vinh-Huế</option>
+                        <option value="Huế-Vinh">Huế-Vinh</option>
+                        <option value="Đà Nẵng-Vinh">Đà Nẵng-Vinh</option>
+                        <option value="Hà Nội-Vinh">Hà Nội-Vinh</option>
+                    </select>
+                </div>
+                <button class="btn-filter" id="applyFilter">Lọc báo cáo</button>
+                <button class="btn-reset" id="resetFilter">Đặt lại</button>
+            </div>
+
+            <!-- 4 ô thống kê nhanh -->
+            <div class="stats-grid">
+                <div class="stat-card active" data-category="tickets">
+                    <div class="icon"><i class="fas fa-ticket-alt"></i></div>
+                    <div class="number" id="totalTickets">0</div>
+                    <div class="label">Tổng vé đã bán</div>
+                </div>
+                <div class="stat-card" data-category="revenue">
+                    <div class="icon"><i class="fas fa-money-bill-wave"></i></div>
+                    <div class="number" id="revenue">0</div>
+                    <div class="label">Doanh thu tổng cộng</div>
+                </div>
+                <div class="stat-card" data-category="vehicles">
+                    <div class="icon"><i class="fas fa-bus"></i></div>
+                    <div class="number" id="activeBuses">0</div>
+                    <div class="label">Xe đang hoạt động</div>
+                </div>
+                <div class="stat-card" data-category="customers">
+                    <div class="icon"><i class="fas fa-users"></i></div>
+                    <div class="number" id="newCustomers">0</div>
+                    <div class="label">Khách hàng mới</div>
+                </div>
+            </div>
+
+            <!-- Biểu đồ theo danh mục -->
+            <div id="chartSections">
+                <!-- Group 1: Tickets -->
+                <div class="charts-group active" data-category="tickets">
+                    <div class="charts-row">
+                        <div class="chart-container main-chart">
+                            <h3 class="chart-title"><i class="fas fa-chart-line"></i> Sản lượng vé theo ngày</h3>
+                            <canvas id="ticketTrendChart"></canvas>
+                        </div>
+                        <div class="chart-container">
+                            <h3 class="chart-title"><i class="fas fa-dharmachakra"></i> Phân bổ theo Tuyến đường</h3>
+                            <canvas id="routeChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="summary-table">
+                        <h3 class="table-title">Chuyến xe hôm nay <span id="todayDate"></span></h3>
+                        <table id="ticketTable">
+                            <thead>
+                                <tr>
+                                    <th>Tuyến xe</th>
+                                    <th>Số chuyến</th>
+                                    <th>Vé đã bán</th>
+                                    <th>Tỷ lệ lấp đầy</th>
+                                    <th>Doanh thu dự kiến</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Group 2: Revenue -->
+                <div class="charts-group" data-category="revenue">
+                    <div class="charts-row">
+                        <div class="chart-container main-chart">
+                            <h3 class="chart-title"><i class="fas fa-money-check-alt"></i> Biến động doanh thu</h3>
+                            <canvas id="revenueChart"></canvas>
+                        </div>
+                        <div class="chart-container">
+                            <h3 class="chart-title"><i class="fas fa-chart-pie"></i> Kênh Thanh toán (Polar Area)</h3>
+                            <canvas id="paymentPolarChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="summary-table">
+                        <h3 class="table-title">Báo cáo doanh thu theo Tuyến</h3>
+                        <table id="revenueTable">
+                            <thead>
+                                <tr>
+                                    <th>Tuyến đường</th>
+                                    <th>Số lượt đặt</th>
+                                    <th>Tổng doanh thu</th>
+                                    <th>Tỷ lệ đóng góp</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Group 3: Vehicles -->
+                <div class="charts-group" data-category="vehicles">
+                    <div class="charts-row">
+                        <div class="chart-container main-chart">
+                            <h3 class="chart-title"><i class="fas fa-bus"></i> Số chuyến đã chạy theo từng xe</h3>
+                            <canvas id="vehicleTripBarChart"></canvas>
+                        </div>
+                        <div class="chart-container">
+                            <h3 class="chart-title"><i class="fas fa-info-circle"></i> Trạng thái đội xe</h3>
+                            <canvas id="vehicleStatusChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="summary-table">
+                        <h3 class="table-title">Danh sách xe và hiệu suất</h3>
+                        <table id="vehicleTable">
+                            <thead>
+                                <tr>
+                                    <th>Biển số</th>
+                                    <th>Loại xe</th>
+                                    <th>Số chuyến hoàn thành</th>
+                                    <th>Trạng thái</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Group 4: Customers -->
+                <div class="charts-group" data-category="customers">
+                    <div class="charts-row">
+                        <div class="chart-container main-chart">
+                            <h3 class="chart-title"><i class="fas fa-user-plus"></i> Tăng trưởng khách hàng</h3>
+                            <canvas id="customerGrowthChart"></canvas>
+                        </div>
+                        <div class="chart-container">
+                            <h3 class="chart-title"><i class="fas fa-venus-mars"></i> Phân tích Giới tính</h3>
+                            <canvas id="customerGenderChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="summary-table">
+                        <h3 class="table-title">Khách hàng thân thiết (Top 10)</h3>
+                        <table id="customerTable">
+                            <thead>
+                                <tr>
+                                    <th>Khách hàng</th>
+                                    <th>Số điện thoại</th>
+                                    <th>Số lượt đặt vé</th>
+                                    <th>Tổng chi tiêu</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../script/toast.js"></script>
+    <script src="../script/admin_shared.js"></script>
+    <script src="../script/report.js"></script>
+</body>
+
+</html>
